@@ -1,0 +1,19 @@
+/* === Outer panel === */
+.panel-outer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 1.25rem;
+  /* background & color now controlled inline to support themes */
+  overflow: hidden; /* keep radius */
+}
+
+/* === Inner scroll area === */
+.panel-inner {
+  flex: 1;
+  width: 100%;
+  overflow: auto;
+  border-radius: inherit;
+  -webkit-overflow-scrolling: touch;
+}

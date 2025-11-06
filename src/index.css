@@ -1,0 +1,352 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* 🌗 Dark Mode Variant (handled via .dark or theme-* classes) */
+
+/* 🎨 Default ReUI Variables */
+:root {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --background: var(--color-white);
+  --foreground: var(--color-zinc-950);
+  --primary: var(--color-blue-500);
+  --primary-foreground: var(--color-white);
+  --accent: var(--color-zinc-100);
+  --accent-foreground: var(--color-zinc-900);
+  --muted: var(--color-zinc-100);
+  --muted-foreground: var(--color-zinc-500);
+  --border: oklch(94% 0.004 286.32);
+  --input: var(--color-zinc-200);
+  --ring: var(--color-zinc-400);
+  --radius: 0.5rem;
+}
+
+/* 🌑 Dark Theme (fallback) */
+.dark,
+.theme-dark {
+  --background: var(--color-zinc-950);
+  --foreground: var(--color-zinc-50);
+  --primary: var(--color-blue-600);
+  --accent: var(--color-zinc-900);
+  --accent-foreground: var(--color-zinc-50);
+  --border: var(--color-zinc-800);
+  --input: var(--color-zinc-800);
+  --ring: var(--color-zinc-600);
+}
+
+/* ☀️ Light Theme - High Contrast */
+.theme-light {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --accent: #e2e8f0;
+  --accent-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --border: #cbd5e1;
+  --input: #f1f5f9;
+  --ring: #94a3b8;
+  
+  /* Custom variables untuk komponen - INVERTED */
+  --editor-bg: rgba(255, 255, 255, 0.98);
+  --editor-fg: #0f172a;
+  --editor-border: #cbd5e1;
+  --editor-accent: #2563eb;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+}
+
+/* 🌑 Dark Theme */
+.theme-dark {
+  --editor-bg: rgba(17, 17, 17, 0.95);
+  --editor-fg: #ffffff;
+  --editor-border: rgba(255, 255, 255, 0.1);
+  --editor-accent: #3b82f6;
+  --popover: #1f1f1f;
+  --popover-foreground: #ffffff;
+}
+
+/* 🌌 BlueBlack Theme (MobX-driven) */
+.theme-blueblack {
+  --background: rgba(12, 20, 40, 0.9);
+  --foreground: #EAF2FF;
+  --primary: #3B82F6;
+  --accent: rgba(56,130,255,0.15);
+  --accent-foreground: #EAF2FF;
+  --border: rgba(80,100,140,0.25);
+  --input: rgba(50,60,100,0.3);
+  --ring: rgba(56,130,255,0.4);
+  
+  --editor-bg: rgba(12, 20, 40, 0.95);
+  --editor-fg: #EAF2FF;
+  --editor-border: rgba(80,100,140,0.25);
+  --editor-accent: #3B82F6;
+}
+
+/* 🪟 Acrylic (Win 11 Light) */
+.theme-acrylic {
+  --background: rgba(240, 248, 255, 0.85);
+  --foreground: #001845;
+  --primary: #2563eb;
+  --accent: rgba(0, 24, 69, 0.06);
+  --accent-foreground: #001845;
+  --border: rgba(0, 24, 69, 0.15);
+  --input: rgba(0, 24, 69, 0.08);
+  --ring: rgba(37, 99, 235, 0.35);
+  
+  --editor-bg: rgba(240, 248, 255, 0.70);
+  --editor-fg: #001845;
+  --editor-border: rgba(0, 24, 69, 0.15);
+  --editor-accent: #3b82f6;
+  --popover: rgba(240, 248, 255, 0.85);
+  --popover-foreground: #001845;
+}
+
+/* 🤘 Black Metal Theme */
+.theme-blackmetal {
+  --background: rgba(10, 10, 10, 0.98);
+  --foreground: #e0e0e0;
+  --primary: #9ca3af;
+  --accent: rgba(255, 255, 255, 0.05);
+  --accent-foreground: #f5f5f5;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.04);
+  --ring: rgba(156, 163, 175, 0.4);
+  
+  --editor-bg: rgba(5, 5, 5, 0.95);
+  --editor-fg: #d4d4d4;
+  --editor-border: rgba(255, 255, 255, 0.08);
+  --editor-accent: #9ca3af;
+  --popover: rgba(15, 15, 15, 0.98);
+  --popover-foreground: #e0e0e0;
+}
+
+/* 🌌 Dark Violet Theme */
+.theme-darkviolet {
+  --background: rgba(19, 10, 26, 0.96); /* deep violet */
+  --foreground: #f5f3ff; /* violet-50 */
+  --primary: #991b1b; /* dark red */
+  --accent: rgba(153, 27, 27, 0.25); /* dark red wash */
+  --accent-foreground: #f5f3ff;
+  --border: rgba(255, 255, 255, 0.10);
+  --input: rgba(255, 255, 255, 0.06);
+  --ring: rgba(153, 27, 27, 0.45);
+
+  --editor-bg: rgba(19, 10, 26, 0.95);
+  --editor-fg: #f5f3ff;
+  --editor-border: rgba(255, 255, 255, 0.10);
+  --editor-accent: #991b1b; /* dark red border accent */
+  --popover: rgba(24, 12, 32, 0.98);
+  --popover-foreground: #f5f3ff;
+}
+
+/* 🌳 Green Forest Theme (light) */
+.theme-greenforest {
+  --background: rgba(232, 245, 233, 0.90);
+  --foreground: #064e3b; /* dark green */
+  --primary: #16a34a;
+  --accent: rgba(6, 78, 59, 0.08);
+  --accent-foreground: #064e3b;
+  --border: rgba(6, 78, 59, 0.16);
+  --input: rgba(6, 78, 59, 0.10);
+  --ring: rgba(22, 163, 74, 0.35);
+
+  --editor-bg: rgba(232, 245, 233, 0.80);
+  --editor-fg: #064e3b;
+  --editor-border: rgba(6, 78, 59, 0.16);
+  --editor-accent: #16a34a;
+  --popover: rgba(232, 245, 233, 0.90);
+  --popover-foreground: #064e3b;
+}
+
+/* 🔩 Metallic Theme - Dark industrial metallic */
+.theme-metallic {
+  --background: rgba(28, 32, 38, 0.98); /* dark bluish gray metal */
+  --foreground: #e8eaed; /* light gray text */
+  --primary: #78909c; /* blue-gray metal */
+  --accent: rgba(120, 144, 156, 0.15); /* subtle metal wash */
+  --accent-foreground: #e8eaed;
+  --border: rgba(120, 144, 156, 0.20);
+  --input: rgba(120, 144, 156, 0.08);
+  --ring: rgba(120, 144, 156, 0.45);
+
+  --editor-bg: rgba(28, 32, 38, 0.95); /* matching BasePage dark metal */
+  --editor-fg: #e8eaed;
+  --editor-border: rgba(120, 144, 156, 0.20);
+  --editor-accent: #78909c; /* blue-gray metal accent */
+  --popover: rgba(32, 36, 42, 0.98);
+  --popover-foreground: #e8eaed;
+}
+
+/* 🪙 Silver Theme - Dim Gray background, black text */
+.theme-silver {
+  --background: rgb(33, 33, 33); /* rgb 33 base */
+  --foreground: #f5f5f5; /* light text */
+  --primary: #a8a8a8; /* light gray accent */
+  --accent: rgba(168, 168, 168, 0.15); /* subtle gray wash */
+  --accent-foreground: #f5f5f5;
+  --border: rgba(120, 120, 120, 0.25);
+  --input: rgba(100, 100, 100, 0.12);
+  --ring: rgba(168, 168, 168, 0.45);
+
+  --editor-bg: rgb(33, 33, 33); /* rgb 33 for BasePage/content */
+  --editor-fg: #f5f5f5; /* light text */
+  --editor-border: rgba(120, 120, 120, 0.25);
+  --editor-accent: #a8a8a8; /* light gray accent */
+  --popover: rgb(28, 28, 28);
+  --popover-foreground: #f5f5f5;
+}
+
+/* 🎨 Theme-aware color system - Silver */
+.theme-silver {
+  /* Background - rgb 33 tones */
+  --theme-bg-primary: rgb(33, 33, 33);
+  --theme-bg-secondary: rgb(28, 28, 28);
+  --theme-bg-tertiary: rgb(23, 23, 23);
+  --theme-bg-hover: rgba(80, 80, 80, 0.15);
+
+  /* Text - light gray */
+  --theme-text-primary: #f5f5f5;
+  --theme-text-secondary: #e0e0e0;
+  --theme-text-tertiary: #c0c0c0;
+  --theme-text-muted: rgba(245, 245, 245, 0.65);
+
+  /* Border - gray */
+  --theme-border-primary: rgba(120, 120, 120, 0.25);
+  --theme-border-secondary: rgba(120, 120, 120, 0.18);
+  --theme-border-tertiary: rgba(120, 120, 120, 0.12);
+}
+
+/* 🎨 Theme-aware color system - Auto Invert */
+.theme-light,
+.theme-acrylic {
+  /* Background inverted */
+  --theme-bg-primary: rgba(240, 248, 255, 0.98);
+  --theme-bg-secondary: rgba(230, 240, 250, 0.95);
+  --theme-bg-tertiary: rgba(220, 235, 245, 0.9);
+  --theme-bg-hover: rgba(200, 225, 240, 0.8);
+  
+  /* Text inverted */
+  --theme-text-primary: #001845;
+  --theme-text-secondary: #002866;
+  --theme-text-tertiary: #003876;
+  --theme-text-muted: #4a5568;
+  
+  /* Border inverted */
+  --theme-border-primary: rgba(0, 24, 69, 0.15);
+  --theme-border-secondary: rgba(0, 24, 69, 0.12);
+  --theme-border-tertiary: rgba(0, 24, 69, 0.08);
+}
+/* end */
+
+/* 🎨 Theme-aware color system - Green Forest */
+.theme-greenforest {
+  /* Background */
+  --theme-bg-primary: rgba(232, 245, 233, 0.98);
+  --theme-bg-secondary: rgba(224, 240, 228, 0.95);
+  --theme-bg-tertiary: rgba(216, 235, 222, 0.9);
+  --theme-bg-hover: rgba(200, 230, 210, 0.8);
+
+  /* Text */
+  --theme-text-primary: #064e3b;
+  --theme-text-secondary: #0b6b52;
+  --theme-text-tertiary: #0f7f5f;
+  --theme-text-muted: rgba(6, 78, 59, 0.65);
+
+  /* Border */
+  --theme-border-primary: rgba(6, 78, 59, 0.16);
+  --theme-border-secondary: rgba(6, 78, 59, 0.12);
+  --theme-border-tertiary: rgba(6, 78, 59, 0.08);
+}
+
+/* 🎨 Theme-aware color system - Metallic */
+.theme-metallic {
+  /* Background - dark metallic tones */
+  --theme-bg-primary: rgba(28, 32, 38, 0.98);
+  --theme-bg-secondary: rgba(36, 40, 46, 0.95);
+  --theme-bg-tertiary: rgba(44, 48, 54, 0.9);
+  --theme-bg-hover: rgba(52, 56, 62, 0.7);
+
+  /* Text - metallic gray tones */
+  --theme-text-primary: #e8eaed;
+  --theme-text-secondary: #d0d4d8;
+  --theme-text-tertiary: #b8bcc0;
+  --theme-text-muted: rgba(232, 234, 237, 0.60);
+
+  /* Border - metallic blue-gray */
+  --theme-border-primary: rgba(120, 144, 156, 0.20);
+  --theme-border-secondary: rgba(120, 144, 156, 0.15);
+  --theme-border-tertiary: rgba(120, 144, 156, 0.10);
+}
+
+.theme-dark,
+.theme-blueblack,
+.theme-blackmetal,
+.theme-darkviolet {
+  /* Background default */
+  --theme-bg-primary: rgba(17, 17, 17, 0.98);
+  --theme-bg-secondary: rgba(31, 31, 31, 0.95);
+  --theme-bg-tertiary: rgba(55, 55, 55, 0.9);
+  --theme-bg-hover: rgba(55, 55, 55, 0.6);
+  
+  /* Text default */
+  --theme-text-primary: #f5f5f5;
+  --theme-text-secondary: #e5e5e5;
+  --theme-text-tertiary: #d4d4d4;
+  --theme-text-muted: #a3a3a3;
+  
+  /* Border default */
+  --theme-border-primary: rgba(255, 255, 255, 0.12);
+  --theme-border-secondary: rgba(255, 255, 255, 0.08);
+  --theme-border-tertiary: rgba(255, 255, 255, 0.05);
+}
+
+/* 🎨 Theme-aware color system - Silver */
+.theme-silver {
+  /* Background - dim gray metallic tones */
+  --theme-bg-primary: #6d7177;
+  --theme-bg-secondary: #585c63;
+  --theme-bg-tertiary: #484b50;
+  --theme-bg-hover: rgba(176, 182, 187, 0.13);
+
+  /* Text - light silver */
+  --theme-text-primary: #f1f3f6;
+  --theme-text-secondary: #d0d4d8;
+  --theme-text-tertiary: #b0b6bb;
+  --theme-text-muted: rgba(241, 243, 246, 0.60);
+
+  /* Border - silver */
+  --theme-border-primary: rgba(160, 165, 170, 0.22);
+  --theme-border-secondary: rgba(176, 182, 187, 0.15);
+  --theme-border-tertiary: rgba(176, 182, 187, 0.10);
+}
+
+/* 🧩 Minimal theme-aware utilities for fast building */
+.themed-surface {
+  background: var(--editor-bg);
+  color: var(--editor-fg);
+  border: 1px solid var(--editor-border);
+}
+
+.themed-surface-plain {
+  background: var(--editor-bg);
+  color: var(--editor-fg);
+}
+
+.themed-hover:hover {
+  background: var(--theme-bg-hover);
+}
+
+.themed-text-muted {
+  color: var(--theme-text-muted);
+}
+
+.themed-accent {
+  color: var(--editor-accent);
+}
+
+.themed-accent-border {
+  border-color: var(--editor-accent);
+}
+

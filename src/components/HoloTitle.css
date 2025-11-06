@@ -1,0 +1,103 @@
+.holo-wrapper {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  background-image: none;
+}
+
+.holo-text {
+  position: relative;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  user-select: none;
+  font-size: 1.35rem;
+  margin: 0;
+  padding: 0;
+
+  /* Theme-aware dual text shadow for consistent contrast on any background */
+  --holo-shadow-dark: color-mix(in srgb, var(--editor-bg) 30%, #000 70%);
+  --holo-shadow-dark: color-mix(in oklab, var(--editor-bg) 30%, #000 70%);
+  --holo-shadow-light: color-mix(in srgb, var(--editor-bg) 20%, #fff 80%);
+  --holo-shadow-light: color-mix(in oklab, var(--editor-bg) 20%, #fff 80%);
+  text-shadow:
+    0 1px 0 var(--holo-shadow-dark),
+    0 -1px 0 var(--holo-shadow-light);
+}
+
+@media (min-width: 768px) {
+  .holo-text {
+    font-size: 1.6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .holo-text {
+    font-size: 1.8rem;
+  }
+}
+
+/* === GOLD EFFECT (lebih terang & glossy reflektif) === */
+.holo-gold {
+  display: inline-block;
+  background: linear-gradient(
+    115deg,
+    #fff9d8 0%,
+    #ffeaa0 20%,
+    #ffd54f 40%,
+    #ffcc33 60%,
+    #ffe680 80%,
+    #ffffff 100%
+  );
+  background-size: 180% 100%;
+  animation: holo-sheen 6s ease-in-out infinite;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* ✨ Efek “spotlight” dengan inner glow lembut */
+  filter: brightness(1.25) saturate(1.2);
+  text-shadow: inherit;
+}
+
+/* === BLUE EFFECT (Dodger neon terang) === */
+.holo-blue {
+  display: inline-block;
+  background: linear-gradient(
+    100deg,
+    #cce7ff 0%,
+    #7fbeff 20%,
+    #3da1ff 45%,
+    #1e90ff 65%,
+    #0096ff 80%,
+    #d6f0ff 100%
+  );
+  background-size: 180% 100%;
+  animation: holo-sheen 6s ease-in-out infinite;
+  animation-delay: 1.5s;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: brightness(1.3) saturate(1.1);
+  text-shadow: inherit;
+
+  font-size: 0.7em;
+  vertical-align: baseline;
+}
+
+/* === ANIMASI KILAU HOLOGRAM === */
+@keyframes holo-sheen {
+  0% {
+    background-position: -200% 0;
+  }
+  50% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

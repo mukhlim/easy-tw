@@ -1,0 +1,79 @@
+.hover-border-wrapper {
+  position: relative;
+  border-radius: 1rem;
+}
+
+/* Inner surface follows theme variables and keeps strong contrast */
+.hover-border-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: 0.875rem; /* 14px to leave a clean outer curve */
+  /* Inverse surface relative to current theme (with srgb fallbacks) */
+  --hoverpanel-bg: color-mix(in srgb, var(--editor-fg) 92%, var(--editor-bg) 8%);
+  --hoverpanel-bg: color-mix(in oklab, var(--editor-fg) 92%, var(--editor-bg) 8%);
+  --hoverpanel-fg: color-mix(in srgb, var(--editor-bg) 90%, var(--editor-fg) 10%);
+  --hoverpanel-fg: color-mix(in oklab, var(--editor-bg) 90%, var(--editor-fg) 10%);
+  --hoverpanel-border: color-mix(in srgb, var(--hoverpanel-fg) 30%, var(--hoverpanel-bg) 70%);
+  --hoverpanel-border: color-mix(in oklab, var(--hoverpanel-fg) 30%, var(--hoverpanel-bg) 70%);
+  background-color: var(--hoverpanel-bg);
+  color: var(--hoverpanel-fg);
+  padding: 2rem;
+  border: 1px solid var(--hoverpanel-border);
+  transition: border-color 150ms ease, outline-color 150ms ease, transform 150ms ease;
+  outline-offset: 2px; /* keep outline separated from the border */
+  /* Subtle, theme-aware dark text shadow for readability */
+  --hoverpanel-text-shadow: color-mix(in srgb, var(--hoverpanel-bg) 75%, #000 25%);
+  --hoverpanel-text-shadow: color-mix(in oklab, var(--hoverpanel-bg) 75%, #000 25%);
+  text-shadow: 0 1px 0 var(--hoverpanel-text-shadow);
+
+  /* Top vignette: dark at the top area (under title), fading outward */
+  --hoverpanel-topshade: color-mix(in srgb, var(--hoverpanel-bg) 20%, #000 80%);
+  --hoverpanel-topshade: color-mix(in oklab, var(--hoverpanel-bg) 20%, #000 80%);
+  --hoverpanel-topshade-soft: color-mix(in srgb, var(--hoverpanel-bg) 55%, #000 45%);
+  --hoverpanel-topshade-soft: color-mix(in oklab, var(--hoverpanel-bg) 55%, #000 45%);
+  background-image: linear-gradient(
+    to bottom,
+    var(--hoverpanel-topshade) 0%,
+    var(--hoverpanel-topshade-soft) 60%,
+    transparent 100%
+  );
+  background-repeat: no-repeat;
+  /* Responsive vignette height: ~48px to 128px */
+  background-size: 100% clamp(3rem, 12vw, 8rem);
+  background-position: top left;
+}
+
+/* High-contrast hover/focus ring using accent; works on any theme */
+.hover-border-wrapper:hover .hover-border-inner,
+.hover-border-wrapper:focus-within .hover-border-inner {
+  border-color: var(--editor-accent);
+  outline: 2px solid var(--editor-accent);
+}
+
+/* Optional subtle lift on hover when user allows motion */
+@media (prefers-reduced-motion: no-preference) {
+  .hover-border-wrapper:hover .hover-border-inner {
+    transform: none; /* remove any lift to avoid the sense of blur/glow */
+  }
+}
+
+/* Increase focus contrast for users requesting more contrast */
+@media (prefers-contrast: more) {
+  .hover-border-wrapper:hover .hover-border-inner,
+  .hover-border-wrapper:focus-within .hover-border-inner {
+    outline-width: 3px;
+  }
+}
+
+/* High Contrast Mode (Windows, etc.) */
+@media (forced-colors: active) {
+  .hover-border-inner {
+    background-color: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+  .hover-border-wrapper:hover .hover-border-inner,
+  .hover-border-wrapper:focus-within .hover-border-inner {
+    outline-color: CanvasText;
+  }
+}
